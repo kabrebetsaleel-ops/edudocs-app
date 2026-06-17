@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#4f46e5">
+  <title>Edu Docs Premium - Documents Éducatifs Burkina Faso</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="icon-192.png">
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/9.22.2/firebase-firestore-compat.js"></script>
+</head>
+<body>
+  <header id="header">
+    <div class="container nav">
+      <div class="brand"><span class="dot"></span> Edu Docs Premium</div>
+      <div class="actions">
+        <button class="icon-btn" id="cartBtn">🛒 <span class="badge" id="cartCount">0</span></button>
+      </div>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Documents Éducatifs Premium<br>Pour Réussir au Burkina Faso</h1>
+      <p>Collège, Lycée, Examens nationaux. Téléchargement instantané dans l’app.</p>
+      <div class="search">
+        <input id="searchInput" placeholder="Rechercher : Math, BEPC, Physique...">
+      </div>
+    </div>
+  </section>
+
+  <section class="filters container">
+    <button class="filter-btn active" data-filter="all">Tout</button>
+    <button class="filter-btn" data-filter="6ème">6ème</button>
+    <button class="filter-btn" data-filter="5ème">5ème</button>
+    <button class="filter-btn" data-filter="4ème">4ème</button>
+    <button class="filter-btn" data-filter="3ème">3ème - BEPC</button>
+    <button class="filter-btn" data-filter="Seconde">2nde</button>
+    <button class="filter-btn" data-filter="Première">1ère</button>
+    <button class="filter-btn" data-filter="Terminale">Tle - BAC</button>
+    <button class="filter-btn" data-filter="Mathématiques">Maths</button>
+    <button class="filter-btn" data-filter="Physique">PC</button>
+    <button class="filter-btn" data-filter="SVT">SVT</button>
+    <button class="filter-btn" data-filter="Français">Français</button>
+  </section>
+
+  <main class="container" id="docs">
+    <div id="loadingDocs" class="loading"><div class="spinner"></div>Chargement des documents...</div>
+    <div class="grid" id="docsGrid"></div>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>© 2026 Edu Docs Premium. Paiement sécurisé Orange Money Burkina Faso.</p>
+      <p style="margin-top:8px"><a href="admin.html" style="color:var(--muted);font-size:12px">Admin</a></p>
+    </div>
+  </footer>
+
+  <div class="modal" id="cartModal">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h2>Ton panier</h2>
+        <button class="icon-btn" id="closeCart">✕</button>
+      </div>
+      <div id="cartItems"></div>
+      <div class="total">
+        <span>Total</span>
+        <span id="cartTotal">0 FCFA</span>
+      </div>
+      <button class="btn full" id="checkoutBtn">Passer la commande</button>
+    </div>
+  </div>
+
+  <div class="modal" id="checkoutModal">
+    <div class="modal-content">
+      <div class="modal-head">
+        <h2>Finaliser la commande</h2>
+        <button class="icon-btn" id="closeCheckout">✕</button>
+      </div>
+      <form id="checkoutForm">
+        <label>Nom complet<input type="text" id="clientName" required></label>
+        <label>Email<input type="email" id="clientEmail" required></label>
+        <label>Numéro WhatsApp<input type="tel" id="clientPhone" placeholder="70 00 00 00" required></label>
+        <label>ID Transaction Orange Money<input type="text" id="transactionId" placeholder="MP240616.XXXX" required></label>
+        <div class="pay-info">
+          <strong>Paiement : <span id="cartTotal2">0 FCFA</span></strong>
+          <p>Orange Money : <strong>66 02 57 15</strong></p>
+          <p style="font-size:13px;margin-top:8px">Après validation, télécharge tes docs dans l’app via "Mes Docs"</p>
+        </div>
+        <button class="btn full" id="submitOrder">Confirmer et payer</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="modal" id="successModal">
+    <div class="modal-content" style="text-align:center">
+      <div style="font-size:64px">🎉</div>
+      <h2>Commande enregistrée !</h2>
+      <p>Le paiement sera vérifié. Après validation, clique sur "Mes Docs" pour télécharger.</p>
+      <button class="btn full" id="closeSuccess">Fermer</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
